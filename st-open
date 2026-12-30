@@ -1,0 +1,9 @@
+#!/bin/sh
+# st-open url|path TARGET LINE PID COL ROW: a click on a link in st. Replace it with your own.
+# PID is the program that runs in st: a relative path starts at its directory.
+case $1 in
+url)  case $2 in www.*) set -- url "http://$2" ;; esac
+      exec xdg-open "$2" ;;
+path) case $2 in "~/"*) f=$HOME/${2#"~/"} ;; /*) f=$2 ;; *) f=$(readlink "/proc/$4/cwd")/$2 ;; esac
+      [ -e "$f" ] && exec xdg-open "$f" ;;
+esac
